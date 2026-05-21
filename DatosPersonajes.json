@@ -7,6 +7,14 @@
       "nivel": 12,
       "puntosVida": 100,
       "experienciaJugador": 40
+    },
+    {
+      "ArmasTodas": 0,
+      "DefensaFisica": 100,
+      "nombre": "Ruben",
+      "nivel": 99,
+      "puntosVida": 20,
+      "experienciaJugador": 80
     }
   ],
   "ListaMagos": [
@@ -17,6 +25,14 @@
       "nivel": 50,
       "puntosVida": 100,
       "experienciaJugador": 40
+    },
+    {
+      "MagiasTodas": 2,
+      "PuntosMagia": 700,
+      "nombre": "Juan",
+      "nivel": 60,
+      "puntosVida": 80,
+      "experienciaJugador": 800
     }
   ],
   "ListaArqueros": [
