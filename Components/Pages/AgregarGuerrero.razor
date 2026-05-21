@@ -1,0 +1,83 @@
+﻿@page "/registroguerrero"
+@using SegundoParcial.Models
+@using SegundoParcial.Services
+
+@inject PersonajesServices personajesServices
+@inject NavigationManager navigationManager
+
+<div class="container mt-4">
+    <h3>Agregar Guerrero</h3>
+
+    <div class="card p-4 shadow-sm">
+        <div class="row">
+            <!-- Nombre -->
+            <div class="col-md-6 mb-3">
+                <label class="form-label font-weight-bold">Nombre del guerrero:</label>
+                <input type="text" class="form-control" @bind="guerrero.nombre" placeholder="Ej. Thorin" />
+            </div>
+
+            <!-- Nivel -->
+            <div class="col-md-6 mb-3">
+                <label class="form-label font-weight-bold">Nivel del guerrero (1 - 99):</label>
+                <input type="number" class="form-control" @bind="guerrero.nivel" min="1" max="99" />
+            </div>
+
+            <!-- Puntos de Vida -->
+            <div class="col-md-6 mb-3">
+                <label class="form-label font-weight-bold">Puntos de Vida (Mínimo 1):</label>
+                <input type="number" class="form-control" @bind="guerrero.puntosVida" min="1" />
+            </div>
+
+            <!-- Experiencia -->
+            <div class="col-md-6 mb-3">
+                <label class="form-label font-weight-bold">Experiencia del jugador:</label>
+                <input type="number" class="form-control" @bind="guerrero.experienciaJugador" min="0" />
+            </div>
+
+            <!-- Defensa Física (Nueva propiedad del Guerrero) -->
+            <div class="col-md-6 mb-3">
+                <label class="form-label font-weight-bold">Defensa Física (1 - 100):</label>
+                <input type="number" class="form-control" @bind="guerrero.DefensaFisica" min="1" max="100" />
+            </div>
+
+            <!-- Tipo de Arma (Convertido a Select Dropdown) -->
+            <div class="col-md-6 mb-3">
+                <label class="form-label font-weight-bold">Tipo de Arma:</label>
+                <select class="form-select form-control" @bind="guerrero.ArmasTodas">
+                    @foreach (var arma in Enum.GetValues(typeof(Guerrerocs.TipoArma)))
+                    {
+                        <option value="@arma">@arma</option>
+                    }
+                </select>
+            </div>
+        </div>
+
+        <!-- Botonera de acciones -->
+        <div class="mt-3 d-flex gap-2">
+            <button class="btn btn-primary" @onclick="GuardarGuerreros">
+                <i class="oi oi-circle-check"></i> Guardar Guerrero
+            </button>
+            <button class="btn btn-secondary" @onclick="Cancelar">
+                Cancelar
+            </button>
+        </div>
+    </div>
+</div>
+
+@code {
+    private Guerrerocs guerrero = new Guerrerocs();
+
+    private void GuardarGuerreros()
+    {
+        // Al darle clic, guarda en el JSON mediante tu servicio
+        personajesServices.GuardarGuerrero(guerrero);
+
+        // Redirecciona a la lista
+        navigationManager.NavigateTo("/listaguerreros");
+    }
+
+    private void Cancelar()
+    {
+        navigationManager.NavigateTo("/listaguerreros");
+    }
+}
