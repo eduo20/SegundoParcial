@@ -8,23 +8,53 @@
 
 <div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
     <nav class="nav flex-column">
+        <!-- Inicio -->
         <div class="nav-item px-3">
             <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
                 <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Home
             </NavLink>
         </div>
 
+        <div class="dropdown-divider border-secondary my-2 mx-3"></div>
+
+        <!-- SECCIÓN DE GUERREROS -->
         <div class="nav-item px-3">
-            <NavLink class="nav-link" href="counter">
-                <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> Counter
+            <NavLink class="nav-link" href="registroguerrero">
+                <span class="bi bi-person-plus-fill" aria-hidden="true"></span> Registrar Guerrero
+            </NavLink>
+        </div>
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="listaguerreros">
+                <span class="bi bi-shield-shaded" aria-hidden="true"></span> Lista Guerreros
             </NavLink>
         </div>
 
+        <div class="dropdown-divider border-secondary my-2 mx-3"></div>
+
+        <!-- SECCIÓN DE MAGOS -->
         <div class="nav-item px-3">
-            <NavLink class="nav-link" href="weather">
-                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Weather
+            <NavLink class="nav-link" href="registromago">
+                <span class="bi bi-person-plus-fill" aria-hidden="true"></span> Registrar Mago
+            </NavLink>
+        </div>
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="listamagos">
+                <span class="bi bi-magic" aria-hidden="true"></span> Lista Magos
+            </NavLink>
+        </div>
+
+        <div class="dropdown-divider border-secondary my-2 mx-3"></div>
+
+        <!-- SECCIÓN DE ARQUEROS -->
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="registroarquero">
+                <span class="bi bi-person-plus-fill" aria-hidden="true"></span> Registrar Arquero
+            </NavLink>
+        </div>
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="listaarqueros">
+                <span class="bi bi-crosshair" aria-hidden="true"></span> Lista Arqueros
             </NavLink>
         </div>
     </nav>
 </div>
-

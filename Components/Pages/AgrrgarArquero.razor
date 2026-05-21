@@ -1,0 +1,80 @@
+﻿@page "/registroarquero"
+@using SegundoParcial.Models
+@using SegundoParcial.Services
+
+@inject PersonajesServices personajesServices
+@inject NavigationManager navigationManager
+
+<div class="container mt-4">
+    <h3>Agregar Arquero</h3>
+
+    <div class="card p-4 shadow-sm">
+        <div class="row">
+            <!-- Nombre -->
+            <div class="col-md-6 mb-3">
+                <label class="form-label font-weight-bold">Nombre del arquero:</label>
+                <input type="text" class="form-control" @bind="arquero.nombre" placeholder="Ej. Legolas" />
+            </div>
+
+            <!-- Nivel -->
+            <div class="col-md-6 mb-3">
+                <label class="form-label font-weight-bold">Nivel del arquero (1 - 99):</label>
+                <input type="number" class="form-control" @bind="arquero.nivel" min="1" max="99" />
+            </div>
+
+            <!-- Puntos de Vida -->
+            <div class="col-md-6 mb-3">
+                <label class="form-label font-weight-bold">Puntos de Vida (Mínimo 1):</label>
+                <input type="number" class="form-control" @bind="arquero.puntosVida" min="1" />
+            </div>
+
+            <!-- Experiencia -->
+            <div class="col-md-6 mb-3">
+                <label class="form-label font-weight-bold">Experiencia del jugador:</label>
+                <input type="number" class="form-control" @bind="arquero.experienciaJugador" min="0" />
+            </div>
+
+            <!-- Precisión (Propio de Arquero) -->
+            <div class="col-md-6 mb-3">
+                <label class="form-label font-weight-bold">Precisión (0 - 100%):</label>
+                <input type="number" class="form-control" @bind="arquero.Precision" min="0" max="100" />
+            </div>
+
+            <!-- Tipo de Arco (Enum) -->
+            <div class="col-md-6 mb-3">
+                <label class="form-label font-weight-bold">Tipo de Arco:</label>
+                <select class="form-select form-control" @bind="arquero.ArcosTodos">
+                    @foreach (var arco in Enum.GetValues(typeof(Arqueros.TipoArco)))
+                    {
+                        <option value="@arco">@arco</option>
+                    }
+                </select>
+            </div>
+        </div>
+
+        <!-- Botonera -->
+        <div class="mt-3 d-flex gap-2">
+            <button class="btn btn-primary" @onclick="GuardarArquero">
+                <i class="oi oi-circle-check"></i> Guardar Arquero
+            </button>
+            <button class="btn btn-secondary" @onclick="Cancelar">
+                Cancelar
+            </button>
+        </div>
+    </div>
+</div>
+
+@code {
+    private Arqueros arquero = new Arqueros();
+
+    private void GuardarArquero()
+    {
+        personajesServices.GuardarArquero(arquero);
+        navigationManager.NavigateTo("/listaarqueros");
+    }
+
+    private void Cancelar()
+    {
+        navigationManager.NavigateTo("/listaarqueros");
+    }
+}

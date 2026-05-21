@@ -1,0 +1,69 @@
+﻿@page "/listamagos"
+@using SegundoParcial.Models
+@using SegundoParcial.Services
+
+@inject PersonajesServices personajesServices
+@inject NavigationManager navigationManager
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Lista de Magos</h3>
+        <button class="btn btn-success" @onclick="IrARegistro">
+            <span class="bi bi-person-plus-fill"></span> Nuevo Mago
+        </button>
+    </div>
+
+    <div class="card p-3 shadow-sm">
+        @if (magos == null || !magos.Any())
+        {
+            <div class="alert alert-info text-center" role="alert">
+                No hay magos registrados todavía.
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover table-striped border">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Nivel</th>
+                            <th>Puntos de Vida</th>
+                            <th>Experiencia</th>
+                            <th>Puntos de Maná</th>
+                            <th>Magia Principal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var m in magos)
+                        {
+                            <tr>
+                                <td>@m.nombre</td>
+                                <td><span class="badge bg-primary">@m.nivel</span></td>
+                                <td>@m.puntosVida</td>
+                                <td>@m.experienciaJugador</td>
+                                <td>@m.PuntosMagia</td>
+                                <td><span class="badge bg-info text-dark">@m.MagiasTodas</span></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    private List<Mago> magos = new();
+
+    protected override void OnInitialized()
+    {
+        var contenedor = personajesServices.ObtenerTodasLasListas();
+        magos = contenedor.ListaMagos;
+    }
+
+    private void IrARegistro()
+    {
+        navigationManager.NavigateTo("/registromago");
+    }
+}

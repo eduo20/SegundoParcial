@@ -1,0 +1,80 @@
+﻿@page "/registromago"
+@using SegundoParcial.Models
+@using SegundoParcial.Services
+
+@inject PersonajesServices personajesServices
+@inject NavigationManager navigationManager
+
+<div class="container mt-4">
+    <h3>Agregar Mago</h3>
+
+    <div class="card p-4 shadow-sm">
+        <div class="row">
+            <!-- Nombre -->
+            <div class="col-md-6 mb-3">
+                <label class="form-label font-weight-bold">Nombre del mago:</label>
+                <input type="text" class="form-control" @bind="mago.nombre" placeholder="Ej. Gandalf" />
+            </div>
+
+            <!-- Nivel -->
+            <div class="col-md-6 mb-3">
+                <label class="form-label font-weight-bold">Nivel del mago (1 - 99):</label>
+                <input type="number" class="form-control" @bind="mago.nivel" min="1" max="99" />
+            </div>
+
+            <!-- Puntos de Vida -->
+            <div class="col-md-6 mb-3">
+                <label class="form-label font-weight-bold">Puntos de Vida (Mínimo 1):</label>
+                <input type="number" class="form-control" @bind="mago.puntosVida" min="1" />
+            </div>
+
+            <!-- Experiencia -->
+            <div class="col-md-6 mb-3">
+                <label class="form-label font-weight-bold">Experiencia del jugador:</label>
+                <input type="number" class="form-control" @bind="mago.experienciaJugador" min="0" />
+            </div>
+
+            <!-- Maná (Propio de Mago) -->
+            <div class="col-md-6 mb-3">
+                <label class="form-label font-weight-bold">Puntos de Maná (10 - 500):</label>
+                <input type="number" class="form-control" @bind="mago.PuntosMagia" min="10" max="500" />
+            </div>
+
+            <!-- Tipo de Magia (Enum) -->
+            <div class="col-md-6 mb-3">
+                <label class="form-label font-weight-bold">Escuela de Magia:</label>
+                <select class="form-select form-control" @bind="mago.MagiasTodas">
+                    @foreach (var magia in Enum.GetValues(typeof(Mago.TipoMagia)))
+                    {
+                        <option value="@magia">@magia</option>
+                    }
+                </select>
+            </div>
+        </div>
+
+        <!-- Botonera -->
+        <div class="mt-3 d-flex gap-2">
+            <button class="btn btn-primary" @onclick="GuardarMago">
+                <i class="oi oi-circle-check"></i> Guardar Mago
+            </button>
+            <button class="btn btn-secondary" @onclick="Cancelar">
+                Cancelar
+            </button>
+        </div>
+    </div>
+</div>
+
+@code {
+    private Mago mago = new Mago();
+
+    private void GuardarMago()
+    {
+        personajesServices.GuardarMago(mago);
+        navigationManager.NavigateTo("/listamagos");
+    }
+
+    private void Cancelar()
+    {
+        navigationManager.NavigateTo("/listamagos");
+    }
+}

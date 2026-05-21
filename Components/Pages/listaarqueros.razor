@@ -1,0 +1,69 @@
+﻿@page "/listaarqueros"
+@using SegundoParcial.Models
+@using SegundoParcial.Services
+
+@inject PersonajesServices personajesServices
+@inject NavigationManager navigationManager
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Lista de Arqueros</h3>
+        <button class="btn btn-success" @onclick="IrARegistro">
+            <span class="bi bi-person-plus-fill"></span> Nuevo Arquero
+        </button>
+    </div>
+
+    <div class="card p-3 shadow-sm">
+        @if (arqueros == null || !arqueros.Any())
+        {
+            <div class="alert alert-info text-center" role="alert">
+                No hay arqueros registrados todavía.
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover table-striped border">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Nivel</th>
+                            <th>Puntos de Vida</th>
+                            <th>Experiencia</th>
+                            <th>Precisión</th>
+                            <th>Tipo de Arco</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var a in arqueros)
+                        {
+                            <tr>
+                                <td>@a.nombre</td>
+                                <td><span class="badge bg-primary">@a.nivel</span></td>
+                                <td>@a.puntosVida</td>
+                                <td>@a.experienciaJugador</td>
+                                <td>@a.Precision%</td>
+                                <td><span class="badge bg-warning text-dark">@a.ArcosTodos</span></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    private List<Arqueros> arqueros = new();
+
+    protected override void OnInitialized()
+    {
+        var contenedor = personajesServices.ObtenerTodasLasListas();
+        arqueros = contenedor.ListaArqueros;
+    }
+
+    private void IrARegistro()
+    {
+        navigationManager.NavigateTo("/registroarquero");
+    }
+}

@@ -1,0 +1,32 @@
+{
+  "ListaGuerreros": [
+    {
+      "ArmasTodas": 2,
+      "DefensaFisica": 20,
+      "nombre": "Juanito",
+      "nivel": 12,
+      "puntosVida": 100,
+      "experienciaJugador": 40
+    }
+  ],
+  "ListaMagos": [
+    {
+      "MagiasTodas": 1,
+      "PuntosMagia": 100,
+      "nombre": "Harry Potter",
+      "nivel": 50,
+      "puntosVida": 100,
+      "experienciaJugador": 40
+    }
+  ],
+  "ListaArqueros": [
+    {
+      "ArcosTodos": 1,
+      "Precision": 20,
+      "nombre": "Luis",
+      "nivel": 50,
+      "puntosVida": 80,
+      "experienciaJugador": 40
+    }
+  ]
+}

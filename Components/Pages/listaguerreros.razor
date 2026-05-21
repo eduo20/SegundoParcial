@@ -1,0 +1,70 @@
+﻿@page "/listaguerreros"
+@using SegundoParcial.Models
+@using SegundoParcial.Services
+
+@inject PersonajesServices personajesServices
+@inject NavigationManager navigationManager
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Lista de Guerreros</h3>
+        <button class="btn btn-success" @onclick="IrARegistro">
+            <span class="bi bi-person-plus-fill"></span> Nuevo Guerrero
+        </button>
+    </div>
+
+    <div class="card p-3 shadow-sm">
+        @if (guerreros == null || !guerreros.Any())
+        {
+            <div class="alert alert-info text-center" role="alert">
+                No hay guerreros registrados todavía.
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover table-striped border">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Nivel</th>
+                            <th>Puntos de Vida</th>
+                            <th>Experiencia</th>
+                            <th>Defensa Física</th>
+                            <th>Arma Equipada</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var g in guerreros)
+                        {
+                            <tr>
+                                <td>@g.nombre</td>
+                                <td><span class="badge bg-primary">@g.nivel</span></td>
+                                <td>@g.puntosVida</td>
+                                <td>@g.experienciaJugador</td>
+                                <td>@g.DefensaFisica / 100</td>
+                                <td><span class="badge bg-secondary">@g.ArmasTodas</span></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    private List<Guerrerocs> guerreros = new();
+
+    protected override void OnInitialized()
+    {
+        // Jalamos el contenedor completo y extraemos solo la lista de guerreros
+        var contenedor = personajesServices.ObtenerTodasLasListas();
+        guerreros = contenedor.ListaGuerreros;
+    }
+
+    private void IrARegistro()
+    {
+        navigationManager.NavigateTo("/registroguerrero");
+    }
+}
